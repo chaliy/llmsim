@@ -100,6 +100,20 @@ fn build_registry() -> HashMap<String, ModelProfile> {
     insert_with_aliases(
         &mut registry,
         ModelProfile::new(
+            "claude-opus-5-6",
+            "Claude Opus 5.6",
+            "anthropic",
+            1_000_000,
+            128_000,
+        )
+        .with_created(1797811200) // 2026-12-21
+        .with_capabilities(reasoning_caps())
+        .with_knowledge_cutoff("2026-10"),
+        &[],
+    );
+    insert_with_aliases(
+        &mut registry,
+        ModelProfile::new(
             "claude-opus-5-5",
             "Claude Opus 5.5",
             "anthropic",
@@ -127,6 +141,20 @@ fn build_registry() -> HashMap<String, ModelProfile> {
     );
 
     // --- Sonnet 5.x family ---
+    insert_with_aliases(
+        &mut registry,
+        ModelProfile::new(
+            "claude-sonnet-5-6",
+            "Claude Sonnet 5.6",
+            "anthropic",
+            1_000_000,
+            128_000,
+        )
+        .with_created(1797811200) // 2026-12-21
+        .with_capabilities(reasoning_caps())
+        .with_knowledge_cutoff("2026-10"),
+        &[],
+    );
     insert_with_aliases(
         &mut registry,
         ModelProfile::new(
@@ -410,8 +438,10 @@ pub fn default_anthropic_model_ids() -> Vec<&'static str> {
         "claude-mythos-5-2",
         "claude-fable-5-1",
         "claude-fable-5",
+        "claude-opus-5-6",
         "claude-opus-5-5",
         "claude-opus-5",
+        "claude-sonnet-5-6",
         "claude-sonnet-5-5",
         "claude-sonnet-5",
         "claude-haiku-5-5",
@@ -531,6 +561,8 @@ mod tests {
     fn test_claude_5_family_profiles() {
         for (id, name) in [
             ("claude-fable-5-1", "Claude Fable 5.1"),
+            ("claude-opus-5-6", "Claude Opus 5.6"),
+            ("claude-sonnet-5-6", "Claude Sonnet 5.6"),
             ("claude-opus-5-5", "Claude Opus 5.5"),
             ("claude-opus-5", "Claude Opus 5"),
             ("claude-sonnet-5-5", "Claude Sonnet 5.5"),

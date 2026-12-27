@@ -346,6 +346,10 @@ The `/openai/v1/models` endpoint returns realistic model data including context 
 | gpt-6-sol | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
 | gpt-6-luna | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
 | gpt-6.1-sol | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
+| gpt-6.1-terra | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
+| gpt-6.2-astra | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
+| gpt-6.2-sol | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
+| gpt-6.3-astra | 1.05M | 128K | Vision, Reasoning, Tools, JSON |
 
 ### O-Series Reasoning Models
 | Model | Context | Max Output | Capabilities |
@@ -374,6 +378,8 @@ The `/openai/v1/models` endpoint returns realistic model data including context 
 | gpt-image-1-mini | 32K | 4160 img tokens | Vision (image in/out) |
 | gpt-image-1.5 | 32K | 4160 img tokens | Vision (image in/out) |
 | gpt-image-2 | 32K | 4160 img tokens | Vision (image in/out) |
+| gpt-image-2.5 | 32K | 4160 img tokens | Vision (image in/out) |
+| gpt-image-2.6 | 32K | 4160 img tokens | Vision (image in/out) |
 
 ### Claude Family
 | Model | Context | Max Output | Capabilities |
@@ -392,11 +398,15 @@ The `/openai/v1/models` endpoint returns realistic model data including context 
 | claude-haiku-4.5 | 200K | 64K | Vision, Reasoning, Tools, JSON |
 | claude-opus-5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-opus-5.5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
+| claude-opus-5.6 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-sonnet-5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-sonnet-5.5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
+| claude-sonnet-5.6 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-haiku-5.5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-fable-5 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 | claude-fable-5.1 | 1M | 128K | Vision, Reasoning, Tools, JSON |
+| claude-fable-5.2 | 1M | 128K | Vision, Reasoning, Tools, JSON |
+| claude-mythos-5.2 | 1M | 128K | Vision, Reasoning, Tools, JSON |
 
 ### Gemini Family
 | Model | Context | Max Output | Capabilities |
@@ -413,6 +423,10 @@ The `/openai/v1/models` endpoint returns realistic model data including context 
 | gemini-3.6-flash | 1M | 65K | Vision, Reasoning, Tools, JSON |
 | gemini-3.7-flash | 1M | 65K | Vision, Reasoning, Tools, JSON |
 | gemini-3.8-flash | 1M | 65K | Vision, Reasoning, Tools, JSON |
+| gemini-4-argon | 1M | 65K | Vision, Reasoning, Tools, JSON |
+| gemini-4-carbon | 1M | 65K | Vision, Reasoning, Tools, JSON |
+| gemini-4-hydrogen | 1M | 65K | Vision, Reasoning, Tools, JSON |
+| gemini-4-neon | 1M | 65K | Vision, Reasoning, Tools, JSON |
 
 ### DeepSeek Family
 | Model | Context | Max Output | Capabilities |
@@ -421,6 +435,18 @@ The `/openai/v1/models` endpoint returns realistic model data including context 
 | deepseek-reasoner | 128K | 128K | Reasoning, Tools, JSON |
 | deepseek-v4-pro | 1M | 393K | Reasoning, Tools, JSON |
 | deepseek-flash | 1M | 393K | Vision, Reasoning, Tools, JSON |
+| deepseek-v4-flash | 1M | 393K | Vision, Reasoning, Tools, JSON |
+
+### Other Providers (OpenAI-compatible)
+| Model | Context | Max Output | Capabilities |
+|-------|---------|------------|--------------|
+| grok-4.7 | 500K | 500K | Vision, Reasoning, Tools, JSON |
+| kimi-k3 | 1M | 131K | Vision, Reasoning, Tools, JSON |
+| kimi-k3.1-pro | 1M | 1M | Vision, Reasoning, Tools, JSON |
+| qwen3.8-max | 1M | 131K | Vision, Reasoning, Tools, JSON |
+| qwen4-max | 1M | 262K | Vision, Reasoning, Tools, JSON |
+| mistral-large-4 | 524K | 262K | Vision, Reasoning, Tools, JSON |
+| muse-spark-1.3 | 1M | 1M | Vision, Reasoning, Tools, JSON |
 
 ### Context Window Emulation (Future)
 

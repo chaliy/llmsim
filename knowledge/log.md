@@ -1,5 +1,13 @@
 # LLMSim Knowledge Update Log
 
+## 2026-12-27
+
+* **December 2026 model refresh.** [Architecture](foundations/architecture.md) model tables
+  now list GPT-6.2/6.3, Claude Opus and Sonnet 5.6, Gemini 4 Carbon/Hydrogen/Neon, DeepSeek V4
+  Flash, Kimi K3.1 Pro and Qwen4 Max, plus models the tables had missed (GPT-6.1 Terra,
+  gpt-image-2.5/2.6, Fable/Mythos 5.2, Gemini 4 Argon, other OpenAI-compatible providers).
+  Gemini 4 Argon's output limit is corrected to 65,536 tokens per models.dev.
+
 ## 2026-11-20
 
 * **HTTP Responses continuation.** [Responses API](apis/responses-api.md) now stores

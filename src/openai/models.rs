@@ -370,6 +370,31 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
         .with_created(1792972800) // 2026-10-26
         .with_capabilities(gpt5_capabilities())
         .with_knowledge_cutoff("2026-06-01"),
+        ModelProfile::new(
+            "gpt-6.2-astra",
+            "GPT-6.2 Astra",
+            "openai",
+            1_050_000,
+            128_000,
+        )
+        .with_created(1794873600) // 2026-11-17
+        .with_capabilities(gpt5_capabilities())
+        .with_knowledge_cutoff("2026-05-18"),
+        ModelProfile::new("gpt-6.2-sol", "GPT-6.2 Sol", "openai", 1_050_000, 128_000)
+            .with_created(1794873600) // 2026-11-17
+            .with_capabilities(gpt5_capabilities())
+            .with_knowledge_cutoff("2026-06-01"),
+        // GPT-6.3 Astra adds audio input (not modelled by the capability flags)
+        ModelProfile::new(
+            "gpt-6.3-astra",
+            "GPT-6.3 Astra",
+            "openai",
+            1_050_000,
+            128_000,
+        )
+        .with_created(1796947200) // 2026-12-11
+        .with_capabilities(gpt5_capabilities())
+        .with_knowledge_cutoff("2026-05-18"),
     ];
 
     // O-series reasoning models
@@ -582,6 +607,17 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
         .with_created(1790035200) // 2026-09-22
         .with_capabilities(claude_reasoning_capabilities())
         .with_knowledge_cutoff("2026-06"),
+        // Claude Opus 5.6
+        ModelProfile::new(
+            "claude-opus-5.6",
+            "Claude Opus 5.6",
+            "anthropic",
+            1_000_000,
+            128_000,
+        )
+        .with_created(1797811200) // 2026-12-21
+        .with_capabilities(claude_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-10"),
         // Claude Sonnet 5
         ModelProfile::new(
             "claude-sonnet-5",
@@ -604,6 +640,17 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
         .with_created(1790553600) // 2026-09-28
         .with_capabilities(claude_reasoning_capabilities())
         .with_knowledge_cutoff("2026-06"),
+        // Claude Sonnet 5.6
+        ModelProfile::new(
+            "claude-sonnet-5.6",
+            "Claude Sonnet 5.6",
+            "anthropic",
+            1_000_000,
+            128_000,
+        )
+        .with_created(1797811200) // 2026-12-21
+        .with_capabilities(claude_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-10"),
         // Claude Haiku 5.5
         ModelProfile::new(
             "claude-haiku-5.5",
@@ -793,10 +840,41 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
             "Gemini 4 Argon",
             "google",
             1_048_576,
-            1_048_576,
+            65_536,
         )
         .with_created(1791849600) // 2026-10-13
-        .with_capabilities(gemini_reasoning_capabilities()),
+        .with_capabilities(gemini_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-03"),
+        ModelProfile::new(
+            "gemini-4-carbon",
+            "Gemini 4 Carbon",
+            "google",
+            1_048_576,
+            65_536,
+        )
+        .with_created(1794268800) // 2026-11-10
+        .with_capabilities(gemini_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-03"),
+        ModelProfile::new(
+            "gemini-4-hydrogen",
+            "Gemini 4 Hydrogen",
+            "google",
+            1_048_576,
+            65_536,
+        )
+        .with_created(1794441600) // 2026-11-12
+        .with_capabilities(gemini_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-03"),
+        ModelProfile::new(
+            "gemini-4-neon",
+            "Gemini 4 Neon",
+            "google",
+            1_048_576,
+            65_536,
+        )
+        .with_created(1794960000) // 2026-11-18
+        .with_capabilities(gemini_reasoning_capabilities())
+        .with_knowledge_cutoff("2026-03"),
     ];
 
     // Other providers commonly reached through OpenAI-compatible endpoints
@@ -809,8 +887,20 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
         ModelProfile::new("kimi-k3", "Kimi K3", "moonshotai", 1_048_576, 131_072)
             .with_created(1784160000) // 2026-07-16
             .with_capabilities(gpt5_capabilities()),
+        ModelProfile::new(
+            "kimi-k3.1-pro",
+            "Kimi K3.1 Pro",
+            "moonshotai",
+            1_048_576,
+            1_048_576,
+        )
+        .with_created(1792713600) // 2026-10-23
+        .with_capabilities(gpt5_capabilities()),
         ModelProfile::new("qwen3.8-max", "Qwen3.8 Max", "alibaba", 1_000_000, 131_072)
             .with_created(1785715200) // 2026-08-03
+            .with_capabilities(gpt5_capabilities()),
+        ModelProfile::new("qwen4-max", "Qwen4 Max", "alibaba", 1_000_000, 262_144)
+            .with_created(1794787200) // 2026-11-16
             .with_capabilities(gpt5_capabilities()),
         ModelProfile::new(
             "mistral-large-4",
@@ -870,6 +960,19 @@ fn build_model_registry() -> HashMap<String, ModelProfile> {
             393_216,
         )
         .with_created(1788998400) // 2026-09-10
+        .with_capabilities(ModelCapabilities {
+            vision: true,
+            ..deepseek_reasoning_capabilities()
+        })
+        .with_knowledge_cutoff("2025-05"),
+        ModelProfile::new(
+            "deepseek-v4-flash",
+            "DeepSeek V4 Flash",
+            "deepseek",
+            1_048_576,
+            393_216,
+        )
+        .with_created(1797206400) // 2026-12-14
         .with_capabilities(ModelCapabilities {
             vision: true,
             ..deepseek_reasoning_capabilities()
@@ -1042,6 +1145,109 @@ pub fn infer_model_owner(model_id: &str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_december_2026_catalog() {
+        for (id, owner, created, output, cutoff) in [
+            (
+                "gpt-6.2-astra",
+                "openai",
+                1794873600,
+                128_000,
+                Some("2026-05-18"),
+            ),
+            (
+                "gpt-6.2-sol",
+                "openai",
+                1794873600,
+                128_000,
+                Some("2026-06-01"),
+            ),
+            (
+                "gpt-6.3-astra",
+                "openai",
+                1796947200,
+                128_000,
+                Some("2026-05-18"),
+            ),
+            (
+                "claude-opus-5.6",
+                "anthropic",
+                1797811200,
+                128_000,
+                Some("2026-10"),
+            ),
+            (
+                "claude-sonnet-5.6",
+                "anthropic",
+                1797811200,
+                128_000,
+                Some("2026-10"),
+            ),
+            (
+                "gemini-4-argon",
+                "google",
+                1791849600,
+                65_536,
+                Some("2026-03"),
+            ),
+            (
+                "gemini-4-carbon",
+                "google",
+                1794268800,
+                65_536,
+                Some("2026-03"),
+            ),
+            (
+                "gemini-4-hydrogen",
+                "google",
+                1794441600,
+                65_536,
+                Some("2026-03"),
+            ),
+            (
+                "gemini-4-neon",
+                "google",
+                1794960000,
+                65_536,
+                Some("2026-03"),
+            ),
+            (
+                "deepseek-v4-flash",
+                "deepseek",
+                1797206400,
+                393_216,
+                Some("2025-05"),
+            ),
+            ("kimi-k3.1-pro", "moonshotai", 1792713600, 1_048_576, None),
+            ("qwen4-max", "alibaba", 1794787200, 262_144, None),
+        ] {
+            let p = get_model_profile(id).unwrap_or_else(|| panic!("{id} should exist"));
+            assert_eq!(p.owned_by, owner, "{id}");
+            assert_eq!(p.created, created, "{id}");
+            assert_eq!(p.max_output_tokens, output, "{id}");
+            assert_eq!(p.knowledge_cutoff.as_deref(), cutoff, "{id}");
+            assert!(p.capabilities.reasoning, "{id}");
+            assert!(p.capabilities.function_calling, "{id}");
+            if ["openai", "anthropic", "google", "deepseek"].contains(&owner) {
+                assert_eq!(infer_model_owner(id), owner, "{id}");
+            }
+        }
+        assert_eq!(
+            get_model_profile("gpt-6.3-astra").unwrap().context_window,
+            1_050_000
+        );
+        assert_eq!(
+            get_model_profile("qwen4-max").unwrap().context_window,
+            1_000_000
+        );
+        assert!(
+            get_model_profile("deepseek-v4-flash")
+                .unwrap()
+                .capabilities
+                .vision
+        );
+    }
 
     #[test]
     fn test_late_2026_catalog() {
