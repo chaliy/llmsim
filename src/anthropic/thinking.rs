@@ -231,6 +231,8 @@ mod tests {
     fn test_thinking_on_by_default_for_5x_models() {
         for model in [
             "claude-fable-5-1",
+            "claude-opus-5-6",
+            "claude-sonnet-5-6",
             "claude-opus-5-5",
             "claude-sonnet-5-5",
             "claude-haiku-5-5",
