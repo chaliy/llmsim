@@ -86,7 +86,7 @@ jobs:
         with:
           node-version: "22"
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@1.99.0
+        uses: dtolnay/rust-toolchain@1.101.0
       - name: Add Rust target for the pinned toolchain
         run: rustup target add ${{ matrix.target }}
       - name: Install dependencies

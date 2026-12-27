@@ -106,7 +106,7 @@ thiserror = "2.0"
 # (crossterm, alt-screen, async event loop) lives inside `tuika`; its `async`
 # feature (also enabled via `tui`) is what brings in the `AsyncRunner`.
 ratatui = { version = "0.30", optional = true }
-tuika = { version = "0.13", optional = true }
+tuika = { version = "0.15", optional = true }
 
 [dev-dependencies]
 tokio-test = "0.4"
